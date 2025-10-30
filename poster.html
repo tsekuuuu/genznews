@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8">
+  <title>Poster Page</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>Poster</h1>
+  <div id="poster"></div>
+
+  <script>
+    // Жишээ: GET request ашиглан poll гаргаж ирэх
+    async function loadPoster() {
+      const res = await fetch('http://localhost:3000/api/polls');
+      const polls = await res.json();
+      const latest = polls[polls.length - 1];
+      document.getElementById('poster').innerHTML = latest 
+        ? `<h2>${latest.question}</h2>
+           <p>Тийм: ${latest.yes} | Үгүй: ${latest.no}</p>` 
+        : '<p>Санал асуулга олдсонгүй</p>';
+    }
+
+    loadPoster();
+  </script>
+</body>
+</html>
